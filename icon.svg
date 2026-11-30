@@ -1,0 +1,25 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="seal-texture" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <!-- 素宣底色衬边 -->
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#F7F5F0" />
+  <!-- 朱砂印泥主底 -->
+  <rect x="36" y="36" width="440" height="440" rx="64" fill="#B83B3A" />
+  <!-- 印章内框细白线（金石感微扰） -->
+  <rect x="64" y="64" width="384" height="384" rx="40" fill="none" stroke="#FCFBF8" stroke-width="10" stroke-opacity="0.9" filter="url(#seal-texture)" />
+  <!-- 篆体“行”字笔画（左右双人旁与彳亍结构） -->
+  <g fill="none" stroke="#FCFBF8" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#seal-texture)">
+    <!-- 左侧“彳” -->
+    <path d="M 212 126 C 188 158, 152 184, 122 200" />
+    <path d="M 218 198 C 190 236, 154 268, 118 290" />
+    <path d="M 176 248 L 176 392" />
+    <!-- 右侧“亍” -->
+    <path d="M 274 148 L 386 148" />
+    <path d="M 256 232 L 402 232" />
+    <path d="M 332 232 L 332 374 C 332 392, 318 398, 294 388" />
+  </g>
+</svg>

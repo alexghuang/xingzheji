@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F5F0" id="theme-color-meta" />
+  <meta name="description" content="行者记 (xingzheji.com) · 胡思乱想的行者，用 AI 造物 · 全免费 · 无广告 · 断网可用" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="行者记" />
+  <title>行者记 · xingzheji.com | 宋式美学微工具百宝箱</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- 极简宋式卷首页眉 -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="seal-stamp" aria-hidden="true">
+            <span>行者</span>
+          </div>
+          <div class="brand-titles">
+            <h1 class="site-title">行者记 <span class="title-dot">·</span> <span class="site-domain">xingzheji.com</span></h1>
+            <p class="site-subtitle">胡思乱想的行者，用 AI 造物 · 全免费 · 无广告 · 断网可用</p>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换昼夜模式" title="切换昼/夜阅读模式">
+          <span class="theme-icon" id="themeIcon">☀️</span>
+          <span class="theme-text" id="themeText">昼</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 五大雅俗共赏场景分类筛选栏 -->
+    <nav class="category-nav" aria-label="工具分类筛选">
+      <div class="category-list" id="categoryList" role="tablist">
+        <!-- 由 app.js 根据 CATEGORIES_DATA 动态渲染 -->
+      </div>
+    </nav>
+
+    <!-- 宋式多宝格工具矩阵 -->
+    <main class="main-content">
+      <section class="tools-grid" id="toolsGrid" aria-live="polite">
+        <!-- 由 app.js 根据 TOOLS_DATA 动态渲染 -->
+      </section>
+    </main>
+
+    <!-- 底部国内社交矩阵与奉茶赞赏 -->
+    <footer class="site-footer">
+      <div class="footer-divider" aria-hidden="true">
+        <span>器物有魂 · 结缘同行</span>
+      </div>
+
+      <div class="social-actions" id="socialActions">
+        <!-- 由 app.js 根据 SOCIAL_MODALS_DATA 动态渲染 -->
+      </div>
+
+      <p class="copyright">© 2026 行者记 xingzheji.com · 胡思乱想的行者</p>
+    </footer>
+  </div>
+
+  <!-- 素雅宣纸弹窗（社交二维码 / 一键复制 / 筹备中提示） -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+      <div class="modal-header">
+        <span class="modal-seal" id="modalSeal">印</span>
+        <h2 class="modal-title" id="modalTitle">标题</h2>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <!-- 二维码宣纸框（若图片暂未上传则自动展示宋式占位提示） -->
+        <div class="qr-frame" id="qrFrame">
+          <img src="" alt="" id="modalQrImg" class="qr-image" />
+          <div class="qr-placeholder" id="qrPlaceholder">
+            <span class="qr-placeholder-seal">待传</span>
+            <p>二维码筹备中</p>
+            <small>可先复制下方账号名搜索关注</small>
+          </div>
+        </div>
+
+        <!-- 账号名与一键复制区 -->
+        <div class="account-box" id="accountBox">
+          <span class="account-label">账号名称：</span>
+          <strong class="account-value" id="modalAccountName"></strong>
+          <button type="button" class="copy-btn" id="modalCopyBtn">复制名称</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻量化宋式纸笺提示条（Toast） -->
+  <div class="toast-tip" id="toastTip" role="status" aria-live="polite"></div>
+
+  <script src="./tools-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
