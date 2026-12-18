@@ -1,7 +1,7 @@
 {
   "name": "行者记 · 宋式美学微工具百宝箱",
   "short_name": "行者记",
-  "description": "胡思乱想的行者，用 AI 造物 · 全免费 · 无广告 · 断网可用",
+  "description": "胡思乱想的行者，用 AI 造物 · 纯净无扰 · 断网可用",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,60 +1,93 @@
 /* ==========================================================================
-   行者记 (xingzheji.com) · 中国宋代美学样式表 (v1.0.2)
-   设计意象：素宣纸 · 汝窑天青 · 朱砂印泥 · 松烟墨
+   行者记 (xingzheji.com) · 宋式禅意极简样式表 (v2.0)
+   设计意象：牧溪减笔水墨 · 汝窑天青 · 古画生绢 · 黛瓦松烟
    ========================================================================== */
 
-:root {
-  /* 宣纸日间模式（默认） */
-  --bg-page: #F7F5F0;
-  --bg-card: #FCFBF8;
-  --bg-card-hover: #FFFFFF;
-  --bg-subtle: #EFECE4;
-  --border-line: #E2DFD7;
-  --border-strong: #CFCBC0;
+/* 1. 主题色板：瓷青映雪（默认） */
+:root,
+[data-theme="celadon"] {
+  --bg-page: #F2F5F4;           /* 素瓷冷白底，彻底告别米黄 */
+  --bg-card: #FFFFFF;           /* 影青白瓷卡片 */
+  --bg-card-hover: #FAFDFC;
+  --bg-subtle: #E6EEEC;         /* 浅天青标签底（去边框） */
+  --border-line: #DCE4E2;       /* 宋瓷开片极细线 */
+  --border-strong: #C2D0CD;
 
-  --text-primary: #2B2B2B;
-  --text-secondary: #6E6D68;
-  --text-muted: #96948E;
+  --text-primary: #1D2B2E;      /* 浓墨黛青 */
+  --text-secondary: #586A6E;    /* 淡墨青灰 */
+  --text-muted: #88999C;        /* 远山灰 */
 
-  --accent-celadon: #4A6B62;        /* 汝窑竹青/天青 */
-  --accent-celadon-soft: rgba(74, 107, 98, 0.1);
-  --accent-cinnabar: #B83B3A;       /* 朱砂印泥红 */
-  --accent-cinnabar-soft: rgba(184, 59, 58, 0.08);
+  --accent-celadon: #38646C;    /* 汝窑天青 */
+  --accent-celadon-soft: rgba(56, 100, 108, 0.09);
+  --accent-cinnabar: #A83B32;   /* 印泥朱砂 */
+  --accent-cinnabar-soft: rgba(168, 59, 50, 0.09);
 
-  --shadow-card: 0 2px 10px rgba(43, 43, 43, 0.03);
-  --shadow-hover: 0 6px 20px rgba(74, 107, 98, 0.08);
-  --shadow-modal: 0 12px 36px rgba(24, 26, 25, 0.16);
+  --hero-filter: none;
+  --hero-opacity: 0.92;
+
+  --shadow-card: 0 4px 20px -4px rgba(35, 62, 68, 0.04);
+  --shadow-hover: 0 8px 24px -4px rgba(56, 100, 108, 0.1);
+  --shadow-modal: 0 14px 38px rgba(24, 32, 34, 0.15);
 
   --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 10px;
   --transition-fast: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
+/* 2. 主题色板：绢本水墨（古画生绢冷灰 + 徽墨） */
+[data-theme="silk"] {
+  --bg-page: #ECE9E2;           /* 古绢亚麻冷灰底，压住黄调 */
+  --bg-card: #FAF9F6;           /* 宣纸留白卡片 */
+  --bg-card-hover: #FFFFFF;
+  --bg-subtle: #EAE6DD;
+  --border-line: #DCD7CC;
+  --border-strong: #C5BFB2;
+
+  --text-primary: #22211F;      /* 徽墨浓黑 */
+  --text-secondary: #5A5751;
+  --text-muted: #8A867E;
+
+  --accent-celadon: #2B2A28;    /* 松烟墨黑（按钮如墨印） */
+  --accent-celadon-soft: rgba(43, 42, 40, 0.08);
+  --accent-cinnabar: #9E3A32;
+  --accent-cinnabar-soft: rgba(158, 58, 50, 0.09);
+
+  --hero-filter: sepia(0.08) contrast(0.98);
+  --hero-opacity: 0.88;
+
+  --shadow-card: 0 4px 18px -4px rgba(34, 33, 31, 0.05);
+  --shadow-hover: 0 8px 22px -4px rgba(34, 33, 31, 0.1);
+}
+
+/* 3. 主题色板：黛瓦松烟（夜览黑漆 + 秘色青） */
 [data-theme="dark"] {
-  /* 松烟夜间模式 */
-  --bg-page: #181A19;
-  --bg-card: #222523;
-  --bg-card-hover: #282C29;
-  --bg-subtle: #2B2F2D;
-  --border-line: #323634;
-  --border-strong: #434845;
+  --bg-page: #141819;
+  --bg-card: #1C2224;
+  --bg-card-hover: #22292B;
+  --bg-subtle: #252E30;
+  --border-line: #2A3336;
+  --border-strong: #3A4549;
 
-  --text-primary: #E6E3DC;
-  --text-secondary: #A3A098;
-  --text-muted: #78756E;
+  --text-primary: #E6ECEB;
+  --text-secondary: #9BA9AC;
+  --text-muted: #68777A;
 
-  --accent-celadon: #7BA398;
-  --accent-celadon-soft: rgba(123, 163, 152, 0.14);
-  --accent-cinnabar: #D15352;
-  --accent-cinnabar-soft: rgba(209, 83, 82, 0.14);
+  --accent-celadon: #6FA3AC;
+  --accent-celadon-soft: rgba(111, 163, 172, 0.14);
+  --accent-cinnabar: #C44D43;
+  --accent-cinnabar-soft: rgba(196, 77, 67, 0.14);
 
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.2);
-  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
-  --shadow-modal: 0 14px 40px rgba(0, 0, 0, 0.55);
+  /* 夜间模式自动将水墨画反转为月夜幽影 */
+  --hero-filter: invert(0.92) hue-rotate(180deg);
+  --hero-opacity: 0.28;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.24);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-modal: 0 16px 42px rgba(0, 0, 0, 0.6);
 }
 
 /* 基础重置 */
@@ -80,25 +113,57 @@ body {
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
   padding-bottom: env(safe-area-inset-bottom);
-  background-image: radial-gradient(var(--border-line) 0.5px, transparent 0.5px);
-  background-size: 24px 24px;
 }
 
 .page-wrapper {
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 24px 20px 40px;
+  padding: 20px 20px 44px;
 }
 
 /* ==========================================================================
-   1. 极简宋式卷首页眉
+   1. 宋式禅意留白画卷页眉（牧溪水墨头图融合）
+   ========================================================================== */
+/* ==========================================================================
+   1. 宋式禅意留白页眉 & 全屏固定水墨画卷背景
    ========================================================================== */
 .site-header {
-  padding-bottom: 18px;
+  position: relative;
+  padding: 12px 0 20px;
   border-bottom: 1px solid var(--border-line);
 }
 
+/* 全屏固定水墨底纹：放大铺展 + 漂白纸底 + 边缘渐隐彻底去矩形边界 */
+.hero-ink-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url('./hero-ink.webp');
+  background-repeat: no-repeat;
+  background-position: right -8% bottom 14%;
+  background-size: max(640px, 155vw) auto;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  filter: contrast(1.18) brightness(1.06);
+  pointer-events: none;
+  z-index: -1;
+  /* 上边缘与左边缘渐隐，彻底消除横幅切边 */
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 75%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 75%);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* 夜间模式：月夜银灰暗纹 */
+[data-theme="dark"] .hero-ink-bg {
+  mix-blend-mode: screen;
+  opacity: 0.14;
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.15);
+}
+
+
+
 .header-top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -108,19 +173,22 @@ body {
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   min-width: 0;
 }
 
-/* 传统竖排正方形朱砂印 */
+/* 宋式手工金石残缺感 · 竖长双线朱砂印（100% 纯 CSS，本地/线上零依赖稳定显示） */
 .seal-stamp {
+  position: relative;
   flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  aspect-ratio: 1 / 1;
-  background-color: var(--accent-cinnabar);
-  color: #FCFBF8;
-  border-radius: 5px;
+  width: 32px;
+  height: 52px;
+  /* 印泥深浅微斑驳质感 */
+  background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+              radial-gradient(circle at 75% 80%, rgba(0, 0, 0, 0.14) 0%, transparent 50%),
+              var(--accent-cinnabar);
+  color: #FAF6F0;
+  border-radius: 3px 4px 2px 3px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,11 +197,45 @@ body {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 15px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   line-height: 1;
-  box-shadow: inset 0 0 0 2px rgba(252, 251, 248, 0.85);
+  padding-top: 2px;
+  /* 子母双线印框 */
+  border: 1.5px solid var(--bg-page);
+  box-shadow: 0 0 0 1.5px var(--accent-cinnabar);
+  transform: rotate(-1.2deg);
   user-select: none;
 }
+
+/* 复刻签文右下角与左侧的金石残缺“飞白”小缺口 */
+.seal-stamp::before,
+.seal-stamp::after {
+  content: '';
+  position: absolute;
+  background-color: var(--bg-page);
+  pointer-events: none;
+}
+
+/* 右下角小缺口（复刻样图细节） */
+.seal-stamp::before {
+  right: -3.5px;
+  bottom: 9px;
+  width: 4px;
+  height: 3.5px;
+  border-radius: 50%;
+}
+
+/* 左侧微缺口 */
+.seal-stamp::after {
+  left: -3.5px;
+  top: 13px;
+  width: 3.5px;
+  height: 3px;
+  border-radius: 40%;
+}
+
+
+
 
 .brand-titles {
   display: flex;
@@ -144,7 +246,7 @@ body {
 
 .site-title {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: 1.38rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--text-primary);
@@ -158,31 +260,31 @@ body {
 }
 
 .site-domain {
-  font-size: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--accent-celadon);
-  letter-spacing: 0.01em;
 }
 
 .site-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
   letter-spacing: 0.02em;
 }
 
-/* 昼/夜模式切换按钮 */
+/* 三色主题切换胶囊 */
 .theme-toggle {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
+  gap: 6px;
+  padding: 6px 12px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-line);
-  border-radius: 20px;
+  border-radius: 6px;
   color: var(--text-primary);
   font-family: var(--font-serif);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   white-space: nowrap;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -194,13 +296,15 @@ body {
   color: var(--accent-celadon);
 }
 
-.theme-icon {
-  font-size: 0.92rem;
-  line-height: 1;
+.theme-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-celadon);
+  transition: background-color 0.25s ease;
 }
-
 /* ==========================================================================
-   2. 五大雅俗共赏场景分类筛选栏（全端自动换行，首屏全览）
+   2. 五大雅俗共赏场景分类筛选栏（无冗余边框，釉色胶囊）
    ========================================================================== */
 .category-nav {
   margin: 18px 0 20px;
@@ -210,17 +314,17 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
 }
 
 .category-tab {
   padding: 6px 14px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-line);
+  background-color: var(--bg-subtle);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   letter-spacing: 0.03em;
   white-space: nowrap;
   cursor: pointer;
@@ -229,24 +333,23 @@ body {
 }
 
 .category-tab:hover {
-  border-color: var(--accent-celadon);
   color: var(--text-primary);
+  border-color: var(--border-strong);
 }
 
 .category-tab.active {
   background-color: var(--accent-celadon);
-  border-color: var(--accent-celadon);
   color: #FCFBF8;
   font-weight: 600;
 }
 
 /* ==========================================================================
-   3. 宋式多宝格工具矩阵
+   3. 宋式器物目录矩阵（消除“框套框”，留白与极细线）
    ========================================================================== */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
 }
 
 .tool-card {
@@ -256,7 +359,7 @@ body {
   justify-content: space-between;
   background-color: var(--bg-card);
   border: 1px solid var(--border-line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: 20px;
   box-shadow: var(--shadow-card);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
@@ -270,7 +373,7 @@ body {
 @keyframes fadeInCard {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -286,95 +389,92 @@ body {
 }
 
 .tool-card.is-soon {
-  opacity: 0.88;
+  opacity: 0.85;
 }
 
 .tool-card.is-soon:hover {
   border-color: var(--border-strong);
 }
 
-/* 卡片顶部：图标 + 标题 + 状态印章 */
 .card-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
 .card-title-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
+/* 极简器物徽记（去掉多余内边框） */
 .tool-icon {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: var(--bg-subtle);
-  border: 1px solid var(--border-line);
-  border-radius: var(--radius-sm);
-  font-size: 1.25rem;
+  color: var(--accent-celadon);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  border-radius: 6px;
+  font-size: 1.15rem;
 }
 
 .tool-name {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.35;
 }
 
-/* 宋式状态微印章 */
+/* 状态微标（去硬边框，纯色块柔和区分） */
 .status-badge {
   flex-shrink: 0;
-  padding: 2px 7px;
+  padding: 2px 8px;
   font-family: var(--font-serif);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  border-radius: 3px;
+  border-radius: 4px;
   letter-spacing: 0.04em;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .status-badge.status-live {
   color: var(--accent-celadon);
   background-color: var(--accent-celadon-soft);
-  border: 1px solid var(--accent-celadon);
 }
 
 .status-badge.status-new {
   color: var(--accent-cinnabar);
   background-color: var(--accent-cinnabar-soft);
-  border: 1px solid var(--accent-cinnabar);
 }
 
 .status-badge.status-soon {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   background-color: var(--bg-subtle);
-  border: 1px solid var(--border-line);
 }
 
-/* 痛点描述 */
 .tool-desc {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.65;
   margin-bottom: 16px;
 }
 
-/* 底部卖点小标签与进入指示 */
+/* 底部卖点标签（去掉虚线分割与外边框，更通透） */
 .card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border-line);
+  padding-top: 4px;
 }
 
 .tool-tags {
@@ -384,11 +484,11 @@ body {
 }
 
 .tool-tag {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  font-size: 0.74rem;
+  color: var(--accent-celadon);
   background-color: var(--bg-subtle);
   padding: 2px 8px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .card-arrow {
@@ -397,6 +497,12 @@ body {
   font-size: 0.82rem;
   color: var(--accent-celadon);
   font-weight: 600;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.tool-card:hover .card-arrow {
+  color: var(--accent-cinnabar);
+  transform: translateX(2px);
 }
 
 .tool-card.is-soon .card-arrow {
@@ -421,14 +527,14 @@ body {
   color: var(--text-muted);
   font-family: var(--font-serif);
   font-size: 0.85rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
 }
 
 .footer-divider::before,
 .footer-divider::after {
   content: '';
   flex: 1;
-  max-width: 140px;
+  max-width: 120px;
   height: 1px;
   background-color: var(--border-line);
 }
@@ -437,20 +543,20 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: 10px;
+  margin-bottom: 26px;
 }
 
 .social-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: 7px;
+  padding: 9px 16px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-line);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   cursor: pointer;
   transition: all var(--transition-fast);
   -webkit-tap-highlight-color: transparent;
@@ -463,7 +569,7 @@ body {
 }
 
 .social-btn.btn-tea {
-  border-color: rgba(184, 59, 58, 0.35);
+  border-color: rgba(168, 59, 50, 0.35);
 }
 
 .social-btn.btn-tea:hover {
@@ -472,7 +578,7 @@ body {
 }
 
 .copyright {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   letter-spacing: 0.03em;
 }
@@ -483,7 +589,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(24, 26, 25, 0.55);
+  background-color: rgba(20, 24, 25, 0.55);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
@@ -503,7 +609,7 @@ body {
 .modal-card {
   position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 370px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
@@ -563,22 +669,21 @@ body {
 
 .modal-title {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .modal-desc {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   line-height: 1.6;
   margin-bottom: 18px;
 }
 
-/* 二维码展示框 */
 .qr-frame {
-  width: 210px;
-  height: 210px;
+  width: 204px;
+  height: 204px;
   margin: 0 auto 18px;
   padding: 10px;
   background-color: #FFFFFF;
@@ -587,7 +692,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .qr-image {
@@ -607,7 +711,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #6E6D68;
+  color: #586A6E;
   padding: 12px;
 }
 
@@ -616,12 +720,12 @@ body {
 }
 
 .qr-placeholder-seal {
-  width: 38px;
-  height: 38px;
-  border: 1.5px solid #B83B3A;
-  color: #B83B3A;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #A83B32;
+  color: #A83B32;
   font-family: var(--font-serif);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -632,26 +736,24 @@ body {
 
 .qr-placeholder p {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #2B2B2B;
+  color: #1D2B2E;
   margin-bottom: 4px;
 }
 
 .qr-placeholder small {
-  font-size: 0.75rem;
-  color: #96948E;
+  font-size: 0.74rem;
+  color: #88999C;
 }
 
-/* 账号复制栏 */
 .account-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   background-color: var(--bg-subtle);
-  border: 1px solid var(--border-line);
   border-radius: var(--radius-sm);
 }
 
@@ -666,7 +768,7 @@ body {
 }
 
 .account-value {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -681,7 +783,7 @@ body {
   color: #FCFBF8;
   border: none;
   border-radius: 3px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
   transition: opacity var(--transition-fast);
 }
@@ -702,7 +804,7 @@ body {
   color: var(--bg-page);
   padding: 9px 18px;
   border-radius: 4px;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   letter-spacing: 0.02em;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   opacity: 0;
@@ -724,40 +826,29 @@ body {
    ========================================================================== */
 @media (max-width: 600px) {
   .page-wrapper {
-    padding: 18px 16px 36px;
+    padding: 16px 16px 36px;
   }
 
-  .seal-stamp {
-    width: 44px;
-    height: 44px;
-    font-size: 14px;
-    letter-spacing: 1.5px;
+  .site-header {
+    padding: 14px 0 32px;
   }
 
+  
   .site-title {
     font-size: 1.15rem;
   }
 
   .site-domain {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .site-subtitle {
     font-size: 0.78rem;
   }
 
-  .category-list {
-    gap: 8px;
-  }
-
-  .category-tab {
-    padding: 5px 12px;
-    font-size: 0.85rem;
-  }
-
   .tools-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 13px;
   }
 
   .tool-card {
@@ -773,3 +864,41 @@ body {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   8. 头部右侧宋瓷疏竹圆月暗纹（行内 SVG 定位，自适应三色主题）
+   ========================================================================== */
+.header-bamboo-svg {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 126px;
+  height: 80px;
+  color: var(--accent-celadon);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.tool-icon svg,
+.social-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.social-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+
+
+
+
+

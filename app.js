@@ -1,20 +1,27 @@
 /**
- * 行者记 (xingzheji.com) 核心交互脚本
+ * 行者记 (xingzheji.com) 核心交互脚本 (v2.0)
  * 依赖：tools-data.js (CATEGORIES_DATA, TOOLS_DATA, SOCIAL_MODALS_DATA)
  */
 
 (function () {
   'use strict';
 
-  const THEME_STORAGE_KEY = 'xingzheji_theme';
+  const THEME_STORAGE_KEY = 'xingzheji_song_theme';
   let currentCategory = 'all';
   let toastTimer = null;
+
+  // 三套宋式美学色系配置（与 style.css 一一对应）
+  const SONG_THEMES = [
+    { key: 'celadon', label: '瓷青', metaColor: '#F2F5F4', toast: '已切换至「瓷青映雪」' },
+    { key: 'silk',    label: '绢本', metaColor: '#ECE9E2', toast: '已切换至「绢本水墨」' },
+    { key: 'dark',    label: '黛瓦', metaColor: '#141819', toast: '已切换至「黛瓦夜览」' }
+  ];
+  let currentThemeIndex = 0;
 
   // DOM 引用
   const htmlEl = document.documentElement;
   const themeColorMeta = document.getElementById('theme-color-meta');
   const themeToggleBtn = document.getElementById('themeToggle');
-  const themeIconEl = document.getElementById('themeIcon');
   const themeTextEl = document.getElementById('themeText');
 
   const categoryListEl = document.getElementById('categoryList');
@@ -36,44 +43,48 @@
   const toastTipEl = document.getElementById('toastTip');
 
   /* ========================================================================
-     1. 昼 / 夜模式初始化与切换
+     1. 三套宋式色系初始化与循环切换
      ======================================================================== */
-  function applyTheme(theme) {
-    const isDark = theme === 'dark';
-    htmlEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    themeIconEl.textContent = isDark ? '🌙' : '☀️';
-    themeTextEl.textContent = isDark ? '夜' : '昼';
+  function applyThemeByIndex(index) {
+    const theme = SONG_THEMES[index] || SONG_THEMES[0];
+    htmlEl.setAttribute('data-theme', theme.key);
+    if (themeTextEl) {
+      themeTextEl.textContent = theme.label;
+    }
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#181A19' : '#F7F5F0');
+      themeColorMeta.setAttribute('content', theme.metaColor);
     }
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      localStorage.setItem(THEME_STORAGE_KEY, theme.key);
     } catch (e) {
       // 忽略隐私模式下 localStorage 限制
     }
   }
 
   function initTheme() {
-    let savedTheme = null;
+    let savedKey = null;
     try {
-      savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      savedKey = localStorage.getItem(THEME_STORAGE_KEY);
     } catch (e) {
-      savedTheme = null;
+      savedKey = null;
     }
 
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      applyTheme(savedTheme);
-    } else {
-      // 默认使用素宣纸日间模式
-      applyTheme('light');
+    if (savedKey) {
+      const foundIdx = SONG_THEMES.findIndex((t) => t.key === savedKey);
+      if (foundIdx !== -1) {
+        currentThemeIndex = foundIdx;
+      }
     }
 
-    themeToggleBtn.addEventListener('click', () => {
-      const activeTheme = htmlEl.getAttribute('data-theme');
-      const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme);
-      showToast(nextTheme === 'dark' ? '已切换至松烟夜间模式' : '已切换至宣纸日间模式');
-    });
+    applyThemeByIndex(currentThemeIndex);
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        currentThemeIndex = (currentThemeIndex + 1) % SONG_THEMES.length;
+        applyThemeByIndex(currentThemeIndex);
+        showToast(SONG_THEMES[currentThemeIndex].toast);
+      });
+    }
   }
 
   /* ========================================================================
@@ -89,9 +100,8 @@
     }
     toastTimer = setTimeout(() => {
       toastTipEl.classList.remove('show');
-    }, 2400);
+    }, 2200);
   }
-
   /* ========================================================================
      3. 渲染五大分类筛选栏
      ======================================================================== */
@@ -129,7 +139,7 @@
   }
 
   /* ========================================================================
-     4. 渲染宋式多宝格工具矩阵
+     4. 渲染宋式器物目录矩阵
      ======================================================================== */
   function renderToolsGrid() {
     if (!Array.isArray(TOOLS_DATA) || !toolsGridEl) return;
@@ -183,7 +193,8 @@
         <div>
           <div class="card-header">
             <div class="card-title-wrap">
-              <span class="tool-icon" aria-hidden="true">${escapeHtml(tool.icon || '📦')}</span>
+            <span class="tool-icon" aria-hidden="true">${tool.icon || '器'}</span>
+
               <h2 class="tool-name">${escapeHtml(tool.name)}</h2>
             </div>
             <span class="status-badge ${escapeHtml(statusClass)}">${escapeHtml(tool.status)}</span>
@@ -199,9 +210,8 @@
       toolsGridEl.appendChild(card);
     });
   }
-
   /* ========================================================================
-     5. 渲染底部社交矩阵与奉茶赞赏弹窗
+     5. 渲染底部社交矩阵与结缘同行弹窗
      ======================================================================== */
   function renderSocialButtons() {
     if (typeof SOCIAL_MODALS_DATA !== 'object' || !socialActionsEl) return;
@@ -212,7 +222,8 @@
       btn.type = 'button';
       btn.className = 'social-btn' + (item.id === 'tea' ? ' btn-tea' : '');
       btn.innerHTML = `
-        <span aria-hidden="true">${escapeHtml(item.btnIcon)}</span>
+      <span class="social-icon" aria-hidden="true">${item.btnIcon}</span>
+
         <span>${escapeHtml(item.btnLabel)}</span>
       `;
       btn.addEventListener('click', () => openSocialModal(item));
@@ -255,14 +266,18 @@
   }
 
   function initModalEvents() {
-    modalCloseBtn.addEventListener('click', closeModal);
-    modalBackdropEl.addEventListener('click', (e) => {
-      if (e.target === modalBackdropEl) {
-        closeModal();
-      }
-    });
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeModal);
+    }
+    if (modalBackdropEl) {
+      modalBackdropEl.addEventListener('click', (e) => {
+        if (e.target === modalBackdropEl) {
+          closeModal();
+        }
+      });
+    }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalBackdropEl.classList.contains('open')) {
+      if (e.key === 'Escape' && modalBackdropEl && modalBackdropEl.classList.contains('open')) {
         closeModal();
       }
     });
@@ -313,7 +328,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {
-          // 本地直接双击打开 file:// 协议时会跳过 SW 注册，HTTP 环境下正常生效
+          // 本地调试跳过 SW 报错
         });
       });
     }

@@ -2,7 +2,7 @@
  * 行者记 (xingzheji.com) Service Worker
  * 每次更新代码时，请同步修改下方的 CACHE_VERSION（如 v1.0.2），以触发客户端更新。
  */
-const CACHE_VERSION = 'xingzheji-v1.0.2';
+const CACHE_VERSION = 'xingzheji-v1.0.15';
 
 const CORE_ASSETS = [
   './',
@@ -11,7 +11,8 @@ const CORE_ASSETS = [
   './tools-data.js',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './bamboo.svg'
 ];
 
 // 安装阶段：预缓存核心静态资源

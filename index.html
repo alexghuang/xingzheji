@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="celadon">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F5F0" id="theme-color-meta" />
-  <meta name="description" content="行者记 (xingzheji.com) · 胡思乱想的行者，用 AI 造物 · 全免费 · 无广告 · 断网可用" />
+  <meta name="theme-color" content="#F2F5F4" id="theme-color-meta" />
+  <meta name="description" content="行者记 (xingzheji.com) · 胡思乱想的行者，用 AI 造物 · 纯净无扰· 断网可用" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="行者记" />
-  <title>行者记 · xingzheji.com | 宋式美学微工具百宝箱</title>
+  <title>行者记 · xingzheji.com | 微工具百宝箱</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -17,8 +17,21 @@
 </head>
 <body>
   <div class="page-wrapper">
-    <!-- 极简宋式卷首页眉 -->
+    <!-- 宋式禅意留白画卷页眉 -->
     <header class="site-header">
+      <!-- 牧溪减笔水墨主视觉底图（需将图片存为 ./hero-ink.webp） -->
+      <div class="hero-ink-bg" aria-hidden="true"></div>
+      <!-- 头部右侧宋瓷疏竹圆月暗纹（行内 SVG，100% 绕开 MIME 限制，自适应三色） -->
+      <svg class="header-bamboo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" fill="none" aria-hidden="true">
+        <path d="M10 86 Q 58 64 134 82" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+        <path d="M106 88 C 107 62 110 38 115 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M110 54 C 98 48 88 49 80 54 C 90 54 100 54 110 54 Z" fill="currentColor"/>
+        <path d="M112 36 C 122 28 131 28 138 32 C 129 34 120 35 112 36 Z" fill="currentColor"/>
+        <path d="M114 22 C 103 15 94 15 86 19 C 96 20 105 21 114 22 Z" fill="currentColor"/>
+        <circle cx="88" cy="28" r="11" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.45"/>
+      </svg>
+
+
       <div class="header-top">
         <div class="brand-group">
           <div class="seal-stamp" aria-hidden="true">
@@ -26,13 +39,13 @@
           </div>
           <div class="brand-titles">
             <h1 class="site-title">行者记 <span class="title-dot">·</span> <span class="site-domain">xingzheji.com</span></h1>
-            <p class="site-subtitle">胡思乱想的行者，用 AI 造物 · 全免费 · 无广告 · 断网可用</p>
+            <p class="site-subtitle">胡思乱想的行者，用 AI 造物  · 纯净无扰 · 断网可用</p>
           </div>
         </div>
 
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换昼夜模式" title="切换昼/夜阅读模式">
-          <span class="theme-icon" id="themeIcon">☀️</span>
-          <span class="theme-text" id="themeText">昼</span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换宋式主题色" title="切换瓷青 / 绢本 / 黛瓦主题">
+          <span class="theme-dot" id="themeDot"></span>
+          <span class="theme-text" id="themeText">瓷青</span>
         </button>
       </div>
     </header>
@@ -44,14 +57,14 @@
       </div>
     </nav>
 
-    <!-- 宋式多宝格工具矩阵 -->
+    <!-- 宋式器物目录矩阵 -->
     <main class="main-content">
       <section class="tools-grid" id="toolsGrid" aria-live="polite">
         <!-- 由 app.js 根据 TOOLS_DATA 动态渲染 -->
       </section>
     </main>
 
-    <!-- 底部国内社交矩阵与奉茶赞赏 -->
+    <!-- 底部国内社交矩阵与结缘同行 -->
     <footer class="site-footer">
       <div class="footer-divider" aria-hidden="true">
         <span>器物有魂 · 结缘同行</span>
